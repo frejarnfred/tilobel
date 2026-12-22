@@ -58,7 +58,6 @@ button{font:inherit;color:inherit}
 .ylbl,.xlbl{font-size:11px;fill:var(--graa)}
 .ytitel{font-size:11px;fill:var(--graa)}
 .linje{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.linje.hul{stroke-dasharray:2 5}
 .pkt{stroke:#fff;stroke-width:2}
 .pkt.aktiv{r:6}
 .navn{font-size:12px;fill:var(--sort)}

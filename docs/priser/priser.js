@@ -30,7 +30,7 @@ valgt.forEach(giv);
 
 $('intro').textContent=`Medianpris i kroner pr. enhed pr. måned, ${mdLang(D.maaneder[0])} – ${mdLang(D.maaneder.at(-1))}. `+
  `Vælg op til ${MAKS} stoffer. Enheden er forskellig fra stof til stof (fx gram, ark eller pille) og står ved hvert stof. `+
- `Hold musen over grafen for at se medianen og antallet af registrerede priser (n). Stiplede stykker forbinder punkter hen over måneder uden registreringer.`;
+ `Hold musen over grafen for at se medianen og antallet af registrerede priser (n). Linjen forbinder punkterne, også hen over måneder uden registreringer.`;
 
 // ---- Dropdown med afkrydsning ----
 const knap=$('vaelg-knap'),pop=$('vaelg-liste');
@@ -88,12 +88,12 @@ function tegn(){
  el('text',{class:'ytitel',x:m.l-8,y:m.t-14,'text-anchor':'end'},svg).textContent='kr.';
  D.maaneder.forEach((md,i)=>{el('text',{class:'xlbl',x:X(i),y:H-14,'text-anchor':'middle'},svg).textContent=mdKort(md)+(i===0||md.slice(5)==='01'?' '+md.slice(0,4):'')});
  const kors=el('line',{class:'trådkors',x1:0,x2:0,y1:m.t,y2:m.t+ih,visibility:'hidden'},svg);
- // Linjer: punkter forbindes altid med næste punkt; hen over måneder uden registreringer er stykket stiplet
+ // Linjer: hvert punkt forbindes med næste punkt, også hen over måneder uden registreringer (samme streg)
  const pkt={};const ender=[];
  valgt.forEach(s=>{const st=byStof[s],c=farve[s];
   const idx=D.maaneder.map((md,i)=>st.m[md]?i:-1).filter(i=>i>=0);
   for(let k=1;k<idx.length;k++){const a=idx[k-1],b=idx[k];
-   el('line',{class:'linje'+(b-a>1?' hul':''),stroke:c,x1:X(a),y1:Y(st.m[D.maaneder[a]].median),x2:X(b),y2:Y(st.m[D.maaneder[b]].median)},svg)}
+   el('line',{class:'linje',stroke:c,x1:X(a),y1:Y(st.m[D.maaneder[a]].median),x2:X(b),y2:Y(st.m[D.maaneder[b]].median)},svg)}
   pkt[s]={};idx.forEach(i=>{pkt[s][i]=el('circle',{class:'pkt',fill:c,cx:X(i),cy:Y(st.m[D.maaneder[i]].median),r:4.5},svg)});
   if(idx.length){const i=idx.at(-1);ender.push({s,x:X(i),y:Y(st.m[D.maaneder[i]].median)})}});
  // Direkte navne ved linjens sidste punkt (når der er plads), skubbet fra hinanden så de ikke overlapper
@@ -140,7 +140,7 @@ Object.entries(faner).forEach(([k,[btn]])=>btn.addEventListener('click',()=>{
 $('om-tekst').innerHTML=`
 <p>Priserne er indsamlet netnografisk af Det Kriminologiske Observatorium fra menuer på Snapchat i perioden ${mdLang(D.maaneder[0])} – ${mdLang(D.maaneder.at(-1))}. Datasættet rummer ${D.antal_registreringer} registrerede priser fra ${D.antal_menuer} menuer.</p>
 <p>Hver pris er registreret med stof, mængde, enhed og pris i kroner. Enhedsprisen er prisen divideret med mængden.</p>
-<p>Grafen viser medianen af enhedspriserne for hvert stof i hver kalendermåned. Alle registrerede priser indgår, også når der kun er én pris i en måned. Antallet af priser bag hver median (n) vises, når man holder musen over grafen, og i tabellen. Mangler der registreringer for et stof i en måned, forbindes punkterne før og efter med et stiplet stykke; det stiplede stykke er ikke en måling.</p>
+<p>Grafen viser medianen af enhedspriserne for hvert stof i hver kalendermåned. Alle registrerede priser indgår, også når der kun er én pris i en måned. Antallet af priser bag hver median (n) vises, når man holder musen over grafen, og i tabellen. Mangler der registreringer for et stof i en måned, forbindes punkterne før og efter direkte; linjen mellem dem er ikke en måling for den manglende måned.</p>
 <p>Stofferne har forskellige enheder (gram, ark, pille eller stk.), så prisniveauerne kan kun sammenlignes direkte mellem stoffer med samme enhed.</p>
 <p>Priserne er udbudspriser fra menuer, ikke priser fra gennemførte handler. Alle mængder indgår; da enhedsprisen ofte er lavere ved større mængder, påvirker fordelingen af mængder medianen.</p>
 <p>Siden viser ingen profiler, billeder, citater eller geografi.</p>`;

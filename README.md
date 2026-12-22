@@ -30,7 +30,7 @@ Beslutninger (22-12-2026):
 - Alle mængdetrin indgår.
 - Måneder uden registreringer har intet punkt.
 - Ændret 22-12-2026: Siden har én samlet graf, hvor stofferne vælges i en dropdown (op til 6 ad gangen, Kokain ved start). Valget kan også angives i adressen med `?stof=Kokain,Ketamin`. y-aksen er fælles i kr. pr. enhed, starter ved 0 og følger de valgte stoffer. Enheden står ved hvert stof, fordi den varierer (gram, ark, pille, stk.).
-- Ændret 22-12-2026: Hvert punkt forbindes med næste punkt, også hen over måneder uden registreringer. De stykker er stiplede.
+- Ændret 22-12-2026: Hvert punkt forbindes med næste punkt, også hen over måneder uden registreringer, med samme fuldt optrukne streg (ikke stiplet).
 - Farver: fast kategorisk palet (valideret til linjer). Et stof får første ledige farve, når det vælges, og beholder den, så længe det er valgt.
 - På siden vises medianer afrundet til hele kroner; `priser.json` har to decimaler.
 - Stoffernes rækkefølge følger arket `Lister`. Stofnavne og enheder bruges, som de står i regnearket.
