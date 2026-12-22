@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="version" content="4fad8079"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="da"><head><meta charset="utf-8"><meta name="version" content="f006325e"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Medianpriser på stoffer udbudt på Snapchat – Det Kriminologiske Observatorium</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="priser.css?v=4fad8079"></head>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="priser.css?v=f006325e"></head>
 <body>
 <div class="app">
  <header class="bar">
@@ -18,8 +18,16 @@
  </header>
  <main class="krop">
   <section id="graf-vis" role="tabpanel" aria-labelledby="fane-graf">
+   <div class="filter">
+    <span class="vt-lbl" id="vaelg-lbl">Stoffer</span>
+    <div class="vaelger">
+     <button id="vaelg-knap" class="vaelg-knap" aria-expanded="false" aria-controls="vaelg-liste" aria-describedby="vaelg-lbl">Vælg stoffer</button>
+     <div id="vaelg-liste" class="pop" role="group" aria-label="Vælg stoffer" hidden></div>
+    </div>
+    <ul class="chips" id="chips" aria-label="Valgte stoffer"></ul>
+   </div>
    <p class="intro" id="intro"></p>
-   <div class="gitter" id="gitter"></div>
+   <div class="graf" id="graf"></div>
   </section>
   <section id="tabel-vis" role="tabpanel" aria-labelledby="fane-tabel" hidden></section>
  </main>
@@ -30,5 +38,5 @@
  <h2 id="om-titel">Om data</h2>
  <div id="om-tekst"></div>
 </dialog>
-<script src="priser.js?v=4fad8079"></script>
+<script src="priser.js?v=f006325e"></script>
 </body></html>

@@ -23,29 +23,57 @@ button{font:inherit;color:inherit}
 .faner .ikon{margin-left:6px;color:var(--rod);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
 
 .krop{padding:16px}
-.intro{margin:0 0 14px;color:var(--graa);max-width:760px}
-.gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.kort-stof{border:1px solid var(--linje);border-radius:10px;padding:12px 12px 6px;background:#fff}
-.kort-stof h3{font-size:20px;line-height:1.15}
-.kort-stof .enhed{font-size:12px;color:var(--graa);margin:1px 0 4px}
-.kort-stof svg{display:block;width:100%;overflow:visible}
+.intro{margin:10px 0 12px;color:var(--graa);max-width:820px;font-size:13px}
 
-/* Grafens anatomi: tilbagetrukne akser og gitter, tynde mærker */
+/* Filterrække over grafen: dropdown med afkrydsning + valgte stoffer (fungerer også som forklaring) */
+.filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vt-lbl{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--graa)}
+.vaelger{position:relative}
+.vaelg-knap{border:1px solid #CFCFCF;background:#fff;border-radius:6px;padding:6px 30px 6px 10px;cursor:pointer;position:relative;min-width:170px;text-align:left}
+.vaelg-knap::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--graa);border-bottom:1.5px solid var(--graa);transform:translateY(-70%) rotate(45deg)}
+.vaelg-knap[aria-expanded=true]{border-color:var(--rod)}
+.pop{position:absolute;top:calc(100% + 4px);left:0;z-index:30;background:#fff;border:1px solid var(--linje);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:6px;min-width:330px;max-height:min(420px,70vh);overflow:auto}
+.pop label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:5px;cursor:pointer}
+.pop label:hover{background:var(--flade)}
+.pop label.spaerret{color:#A8A8A8;cursor:not-allowed}
+.pop input{accent-color:var(--rod);margin:0}
+.pop small{margin-left:auto;color:var(--graa);font-size:11px;padding-left:12px;white-space:nowrap}
+.pop label span{white-space:nowrap}
+.pop .graense{margin:4px 8px 2px;font-size:11px;color:var(--graa)}
+.pop .handlinger{display:flex;justify-content:space-between;border-top:1px solid #F0F0F0;margin-top:4px;padding:6px 8px 2px}
+.pop .handlinger button{background:none;border:0;padding:0;color:var(--rod);cursor:pointer;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.chips{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.chips li{display:flex;align-items:center;gap:6px;border:1px solid var(--linje);border-radius:999px;padding:3px 4px 3px 10px;font-size:12px;background:#fff}
+.chips i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.chips small{color:var(--graa)}
+.chips button{border:0;background:none;cursor:pointer;color:var(--graa);font-size:15px;line-height:1;width:20px;height:20px;border-radius:50%}
+.chips button:hover{background:var(--flade);color:var(--sort)}
+
+/* Grafen: tilbagetrukne akser og gitter, tynde mærker */
+.graf{position:relative;border:1px solid var(--linje);border-radius:10px;padding:10px 6px 4px;background:#fff}
+.graf svg{display:block;width:100%;overflow:visible}
+.graf .tom{padding:60px 16px;text-align:center;color:var(--graa)}
 .gl{stroke:#EEE;stroke-width:1}
 .base{stroke:#CFCFCF;stroke-width:1}
 .ylbl,.xlbl{font-size:11px;fill:var(--graa)}
-.nlbl{font-size:10px;fill:#8A8A8A}
-.xlbl.aktiv,.nlbl.aktiv{fill:var(--sort)}
-.linje{fill:none;stroke:var(--rod);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.pkt{fill:var(--rod);stroke:#fff;stroke-width:2}
+.ytitel{font-size:11px;fill:var(--graa)}
+.linje{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.linje.hul{stroke-dasharray:2 5}
+.pkt{stroke:#fff;stroke-width:2}
 .pkt.aktiv{r:6}
-.vlbl{font-size:11px;font-weight:600;fill:var(--sort)}
-.hit{fill:transparent;cursor:default}
-.hit:focus-visible{outline:none;fill:rgba(144,26,30,.06)}
-.kolonne{fill:rgba(0,0,0,.035)}
+.navn{font-size:12px;fill:var(--sort)}
+.trådkors{stroke:#BDBDBD;stroke-width:1}
+.flade{fill:transparent;cursor:crosshair}
+.flade:focus-visible{outline:none}
+.graf:focus-within{border-color:#D0D0D0}
 
-.tip{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid var(--linje);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:7px 10px;font-size:12px;line-height:1.35;max-width:240px}
-.tip b{display:block;font-size:13px}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid var(--linje);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:7px 10px;font-size:12px;line-height:1.35;max-width:380px}
+.tip b{display:block;font-size:13px;margin-bottom:3px}
+.tip .r{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.tip .r i{flex:none;display:inline-block;width:12px;height:3px;border-radius:2px;transform:translateY(-3px)}
+.tip .r span{flex:1}
+.tip .r em{font-style:normal;color:var(--graa);font-size:11px;min-width:34px;text-align:right}
+.tip .r strong{padding-left:10px}
 .tip small{color:var(--graa)}
 
 #tabel-vis{overflow:auto}

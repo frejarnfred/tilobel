@@ -6,7 +6,7 @@ Der er ingen eksterne kald: skrifttyper og Leaflet ligger lokalt. Tekster og tal
 | Adresse | Indhold |
 |---|---|
 | `/` | Forside, hvor man vælger visning (`docs/index.html`, `docs/forside.css`) |
-| `/priser/` | Tidslinje med medianpriser pr. stof og måned (`docs/priser/`) |
+| `/priser/` | Én tidslinje med medianpriser pr. måned; stoffer vælges i en dropdown (`docs/priser/`) |
 | `/kort/` | Narko-bandekortet (`docs/kort/`) |
 
 ## Pristidslinjen
@@ -27,7 +27,10 @@ Beslutninger (22-12-2026):
 - Medianen er beregnet pr. stof pr. kalendermåned efter `Dato` over alle rækker. Analyseenheden er den registrerede pris (n = antal rækker). Ved lige n er medianen gennemsnittet af de to midterste værdier.
 - Der er ingen mindstegrænse for n. n vises under hver måned og i tabellen.
 - Alle mængdetrin indgår.
-- Måneder uden registreringer vises tomme, og linjen brydes dér (ingen interpolation).
+- Måneder uden registreringer har intet punkt.
+- Ændret 22-12-2026: Siden har én samlet graf, hvor stofferne vælges i en dropdown (op til 6 ad gangen, Kokain ved start). Valget kan også angives i adressen med `?stof=Kokain,Ketamin`. y-aksen er fælles i kr. pr. enhed, starter ved 0 og følger de valgte stoffer. Enheden står ved hvert stof, fordi den varierer (gram, ark, pille, stk.).
+- Ændret 22-12-2026: Hvert punkt forbindes med næste punkt, også hen over måneder uden registreringer. De stykker er stiplede.
+- Farver: fast kategorisk palet (valideret til linjer). Et stof får første ledige farve, når det vælges, og beholder den, så længe det er valgt.
 - På siden vises medianer afrundet til hele kroner; `priser.json` har to decimaler.
 - Stoffernes rækkefølge følger arket `Lister`. Stofnavne og enheder bruges, som de står i regnearket.
 - Tidslinjen er adskilt fra kortet: den viser ingen geografi og har ingen kobling til regioner eller grupperinger.
