@@ -24,6 +24,7 @@ Testet med Python 3.13.18 og openpyxl 3.1.5; testen bruger desuden pandas 3.0.5.
 Beslutninger (22-12-2026):
 - Alle udfyldte rækker i arket `Registrering` indgår. Intet frasorteres, rettes eller slås sammen (også rækker med ens værdier).
 - Enhedsprisen er kolonnen `Gennemsnitspris`, som den er udregnet i regnearket (Pris / Mængde). Den genberegnes ikke.
+- Mangler en udfyldt række en værdi, er et tal gemt som tekst, eller giver en formel en fejl (fx `#VALUE!`), stopper build-scriptet og nævner rækken. Den slags rettes i regnearket, ikke i scriptet.
 - Medianen er beregnet pr. stof pr. kalendermåned efter `Dato` over alle rækker. Analyseenheden er den registrerede pris (n = antal rækker). Ved lige n er medianen gennemsnittet af de to midterste værdier.
 - Der er ingen mindstegrænse for n. n vises under hver måned og i tabellen.
 - Alle mængdetrin indgår.

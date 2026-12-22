@@ -45,6 +45,12 @@ for nr, r in enumerate(rows[1:], start=2):
     if not isinstance(felter['Dato'], (datetime.date, datetime.datetime)):
         fejl.append(f'række {nr}: Dato er ikke en dato ({felter["Dato"]!r})')
         continue
+    # Tal skal være gemt som tal; tekst (fx '2.5' med punktum) eller Excel-fejl (fx '#VALUE!') stopper scriptet
+    ikke_tal = [f'{k}={felter[k]!r}' for k in ('Mængde', 'Pris', 'Gennemsnitspris')
+                if isinstance(felter[k], bool) or not isinstance(felter[k], (int, float))]
+    if ikke_tal:
+        fejl.append(f'række {nr} (ID {felter["ID"]}, {felter["Stof"]}): ikke tal: {", ".join(ikke_tal)}')
+        continue
     obs.append(felter)
 if fejl:
     sys.exit('Stoppet – rækker med manglende værdier:\n' + '\n'.join(fejl))
