@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="version" content="4fad8079"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medianpriser på stoffer udbudt på Snapchat – Det Kriminologiske Observatorium</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="priser.css?v=4fad8079"></head>
+<body>
+<div class="app">
+ <header class="bar">
+  <div class="titel">
+   <a class="tilbage" href="../">← Forside</a>
+   <h1>Medianpriser på stoffer udbudt på Snapchat</h1>
+   <span class="logoer"><img src="../img/ku-logo.svg" alt="Københavns Universitet" class="logo-ku"><img src="../img/obel-logo.svg" alt="Det Obelske Familiefond" class="logo-obel"></span>
+  </div>
+  <nav class="faner" role="tablist" aria-label="Visning">
+   <button role="tab" id="fane-graf" aria-selected="true" aria-controls="graf-vis">Tidslinje</button>
+   <button role="tab" id="fane-tabel" aria-selected="false" aria-controls="tabel-vis">Tabel</button>
+   <button id="om-knap" class="ikon" aria-haspopup="dialog">Om data</button>
+  </nav>
+ </header>
+ <main class="krop">
+  <section id="graf-vis" role="tabpanel" aria-labelledby="fane-graf">
+   <p class="intro" id="intro"></p>
+   <div class="gitter" id="gitter"></div>
+  </section>
+  <section id="tabel-vis" role="tabpanel" aria-labelledby="fane-tabel" hidden></section>
+ </main>
+</div>
+<div class="tip" id="tip" role="status" hidden></div>
+<dialog id="om" aria-labelledby="om-titel">
+ <form method="dialog"><button class="luk" aria-label="Luk">×</button></form>
+ <h2 id="om-titel">Om data</h2>
+ <div id="om-tekst"></div>
+</dialog>
+<script src="priser.js?v=4fad8079"></script>
+</body></html>

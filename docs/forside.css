@@ -1,0 +1,41 @@
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;font-display:swap;src:url(vendor/fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}
+:root{--rod:#901A1E;--graa:#666;--sort:#1D1D1D;--r100:#F4E9EA;--r200:#EDCFD4;--r400:#A5000C;--linje:#E3E3E3;--flade:#FAFAFA}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 Inter,system-ui,Arial,sans-serif;color:var(--sort);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2{font-family:'EB Garamond',Georgia,serif;font-weight:400;margin:0}
+:focus-visible{outline:2px solid var(--r400);outline-offset:3px}
+
+.top{padding:14px 20px;border-bottom:1px solid var(--linje)}
+.logoer{display:flex;align-items:center;gap:20px}
+.logoer img{display:block;height:38px;width:auto}
+.logoer .logo-obel{height:33px}
+
+.indhold{flex:1;width:100%;max-width:880px;margin:0 auto;padding:48px 20px 40px}
+.afsender{margin:0 0 4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--rod)}
+h1{font-size:40px;line-height:1.1}
+.lead{margin:10px 0 28px;color:var(--graa);font-size:16px}
+
+.valg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.kort{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--linje);border-radius:12px;color:inherit;text-decoration:none;background:#fff;transition:border-color .15s,box-shadow .15s}
+.kort:hover{border-color:var(--rod);box-shadow:0 4px 18px rgba(144,26,30,.10)}
+.kort h2{font-size:28px;line-height:1.1;margin-top:8px}
+.kort p{margin:0;color:var(--graa)}
+.aabn{margin-top:auto;padding-top:10px;color:var(--rod);font-weight:600;font-size:14px}
+
+.ikon{width:120px;height:64px;background:var(--flade);border-radius:8px;padding:0}
+.ikon .gl{stroke:#E6E6E6;stroke-width:1;fill:none}
+.ikon .ln{fill:none;stroke:var(--rod);stroke-width:2;stroke-linejoin:round}
+.ikon circle{fill:var(--rod);stroke:#fff;stroke-width:2}
+.ikon .r1{fill:#EEDCDF}.ikon .r2{fill:#D8AFB5}.ikon .r3{fill:#F6EEEF}
+.kort:nth-child(2) .ikon circle{fill:var(--sort)}
+
+.fod{padding:14px 20px;border-top:1px solid var(--linje);font-size:12px;color:var(--graa)}
+
+@media(max-width:600px){
+ .indhold{padding:28px 16px}
+ h1{font-size:30px}
+ .logoer img{height:28px}.logoer .logo-obel{height:24px}
+}

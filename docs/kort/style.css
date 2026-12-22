@@ -1,0 +1,145 @@
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(vendor/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;font-display:swap;src:url(vendor/fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}
+:root{--rod:#901A1E;--graa:#666;--sort:#1D1D1D;--r100:#F4E9EA;--r200:#EDCFD4;--r400:#A5000C;--linje:#E3E3E3;--flade:#FAFAFA}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 Inter,system-ui,Arial,sans-serif;color:var(--sort);background:#fff;overflow:hidden}
+h1,h2,h3{font-family:'EB Garamond',Georgia,serif;font-weight:400;margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--r400);outline-offset:2px}
+
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:420px}
+
+/* Topbjælke */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--linje);flex-wrap:wrap}
+.titel h1{font-size:22px;line-height:1.15}
+/* Obel-siden: link tilbage til forsiden */
+.tilbage{display:inline-block;font-size:12px;color:var(--rod);text-decoration:none;margin-bottom:2px}
+.tilbage:hover{text-decoration:underline;text-underline-offset:3px}
+.afsender{font-size:12px;color:var(--graa)}
+.logoer{display:flex;align-items:center;gap:18px;margin-top:6px}
+.logoer img{display:block;height:34px;width:auto}
+.logoer .logo-obel{height:30px}
+.faner{display:flex;gap:4px;align-items:center}
+.faner button{border:1px solid var(--linje);background:#fff;padding:5px 12px;border-radius:999px;cursor:pointer;font-size:13px}
+.faner button[aria-selected=true]{background:var(--rod);border-color:var(--rod);color:#fff}
+.faner .ikon{margin-left:6px;color:var(--rod);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+
+/* Krop: kortet fylder alt */
+.krop{flex:1;position:relative;min-height:0}
+.felt-titel{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--graa)}
+
+/* Værktøjslinje oven på kortet */
+.vaerktoej{position:absolute;top:12px;left:12px;z-index:600;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--linje);border-radius:10px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.07);max-width:calc(100% - 24px)}
+.vt-lbl{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--graa)}
+.vaerktoej select{width:auto;min-width:150px;padding:5px 8px}
+select{width:100%;padding:7px 10px;border:1px solid #CFCFCF;border-radius:6px;background:#fff}
+
+label.kontakt{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--sort);white-space:nowrap}
+.kontakt input{position:absolute;opacity:0;width:1px;height:1px}
+.kontakt span{flex:none;width:30px;height:18px;border-radius:9px;background:#D6D6D6;position:relative;transition:background .15s}
+.kontakt span::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.kontakt input:checked+span{background:var(--rod)}
+.kontakt input:checked+span::after{transform:translateX(12px)}
+.kontakt input:focus-visible+span{outline:2px solid var(--r400);outline-offset:2px}
+
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:500;margin:0;background:var(--sort);color:#fff;font-size:12px;padding:6px 12px;border-radius:999px;opacity:.85;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.hint.skjult{opacity:0}
+
+.regioner{display:flex;gap:6px;flex-wrap:wrap}
+.regioner button{border:1px solid var(--linje);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.regioner button:hover{border-color:var(--rod);color:var(--rod)}
+.regioner button[aria-pressed=true]{background:var(--rod);border-color:var(--rod);color:#fff}
+
+/* Datapanel (skuffe) */
+.skuffe{position:absolute;top:0;right:0;bottom:0;width:360px;max-width:92%;z-index:700;background:#fff;border-left:1px solid var(--linje);box-shadow:-6px 0 24px rgba(0,0,0,.08);overflow:auto;padding:18px 20px 20px;transform:translateX(105%);transition:transform .25s ease;visibility:hidden}
+.skuffe.aaben{transform:none;visibility:visible}
+@media(min-width:761px){.app.valgt .vaerktoej{max-width:calc(100% - 396px)}}
+.skuffe .luk{position:sticky;top:0;float:right;background:#fff;border-radius:50%;width:30px;height:30px}
+
+#info h3{font-size:26px;line-height:1.15;padding-right:30px}
+#info .under{color:var(--graa);font-size:12px;margin:2px 0 14px}
+#info .tal{font-size:30px;font-weight:600;line-height:1.1}
+#info .enhed{font-size:12px;color:var(--graa)}
+#info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}
+#info dt{color:var(--graa)}
+#info dd{margin:0;font-weight:600}
+.noegletal{display:flex;gap:10px;margin:4px 0 14px}
+.noegletal div{flex:1;background:var(--r100);border-radius:8px;padding:10px 12px}
+.noegletal b{display:block;font-size:26px;line-height:1.1}
+.noegletal small{color:var(--graa);font-size:12px}
+.fodnote{font-size:12px;color:var(--graa);margin-top:14px}
+.rydt{background:none;border:0;color:var(--rod);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+
+/* Spredning i region */
+.spred .nr{position:absolute;width:16px;height:14px;margin-left:-8px;font-size:10px;font-weight:600;line-height:14px;text-align:center;border-radius:3px;background:var(--r100);color:var(--sort);cursor:pointer}
+.nrl{display:inline-block;min-width:18px;height:18px;line-height:18px;margin-right:8px;font-size:11px;text-align:center;border-radius:4px;background:var(--r100)}
+.liste li.valgt .nrl,.spred .nr.valgt{background:var(--rod);color:#fff}
+.spred{position:relative;height:30px;margin:8px 0 2px}
+.spred .akse{position:absolute;top:14px;left:0;right:0;height:2px;background:var(--linje)}
+.spred .p{position:absolute;top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--sort);border:2px solid #fff;box-shadow:0 0 0 1px #BDBDBD;cursor:pointer}
+.spred .p.valgt{background:var(--rod)}
+.spred .med{position:absolute;top:6px;width:2px;height:18px;background:var(--graa);margin-left:-1px}
+.spred-akse{position:relative;height:16px;font-size:11px;color:var(--graa)}
+.spred-akse span{position:absolute;top:0;white-space:nowrap}
+.liste{list-style:none;margin:8px 0 0;padding:0}
+.liste li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #F0F0F0;cursor:pointer}
+.liste li:hover,.liste li.valgt{color:var(--rod)}
+
+/* Scene */
+.scene{position:absolute;inset:0}
+#kort-vis{position:absolute;inset:0}
+#map{position:absolute;inset:0;background:var(--flade)}
+.leaflet-container{font:inherit}
+.leaflet-tooltip{font-size:12px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.legende{position:absolute;left:12px;bottom:12px;z-index:500;background:rgba(255,255,255,.94);border:1px solid var(--linje);border-radius:8px;padding:10px 12px;font-size:12px;max-width:260px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.legende h4{margin:0 0 6px;font-size:12px;font-weight:600}
+.legende .trin{display:flex;gap:2px}
+.legende .trin div{flex:1;text-align:center}
+.legende .trin i{display:block;height:10px;border-radius:2px}
+.legende .trin small{color:var(--graa);font-size:10px}
+.legende .sw{display:flex;align-items:center;gap:6px;margin:8px 0 4px}
+.legende .sw i{flex:none;display:inline-block;border-radius:50%;background:var(--sort);border:1.5px solid #fff;box-shadow:0 0 0 1px #BDBDBD}
+.legende [hidden]{display:none}
+
+#tabel-vis{position:absolute;inset:0;overflow:auto;padding:16px}
+#tabel-vis table{border-collapse:collapse;margin-bottom:20px;min-width:min(100%,520px)}
+#tabel-vis caption{text-align:left;font-family:'EB Garamond',Georgia,serif;font-size:18px;padding-bottom:6px}
+#tabel-vis th,#tabel-vis td{text-align:left;padding:6px 10px;border-bottom:1px solid #EEE}
+#tabel-vis th{font-size:12px;color:var(--graa);font-weight:600;position:sticky;top:0;background:#fff}
+#tabel-vis td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Dialog */
+dialog{max-width:560px;width:calc(100% - 32px);border:0;border-radius:10px;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.3)}
+dialog h2{font-size:24px;margin-bottom:8px}
+dialog p{margin:0 0 10px}
+.luk{float:right;border:0;background:none;font-size:22px;cursor:pointer;line-height:1;color:var(--graa)}
+
+/* Smal skærm / lille iframe */
+@media(max-width:760px){
+ .titel h1{font-size:18px}
+ .afsender{display:none}
+ .logoer{gap:12px;margin-top:4px}
+ .logoer img{height:24px}
+ .logoer .logo-obel{height:21px}
+ .vaerktoej{top:8px;left:8px;right:8px;gap:10px;padding:6px 10px}
+ .vaerktoej select{flex:1 1 calc(100% - 60px);min-width:0}
+ .leaflet-control-zoom{display:none}
+ .regioner{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+ .regioner button{flex:none}
+ .app.valgt .legende{display:none}
+ .legende{left:6px;bottom:6px;padding:6px 8px;max-width:170px;font-size:11px}
+ .legende h4{font-size:11px;margin-bottom:4px}
+ .legende .trin small{font-size:9px}
+ .legende .forkl{display:none!important}
+ .hint{bottom:auto;top:auto;display:none}
+ .skuffe{top:auto;left:0;width:auto;max-width:none;max-height:62%;border-left:0;border-top:1px solid var(--linje);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);transform:translateY(105%)}
+}
+
+.om-lag{border-top:1px solid var(--linje);padding-top:12px;margin-top:12px}
+.om-lag h3{font-size:19px;margin-bottom:6px}
+.om-lag .note{font-size:13px;background:var(--flade);border-left:3px solid var(--r200);padding:8px 10px}
+.om-lag .kilde{font-size:13px;color:var(--graa);margin:4px 0}
+dialog{max-height:85vh;overflow:auto}

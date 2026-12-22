@@ -1,0 +1,251 @@
+{
+ "maaneder": [
+  "2026-09",
+  "2026-10",
+  "2026-11",
+  "2026-12"
+ ],
+ "antal_registreringer": 224,
+ "antal_menuer": 116,
+ "stoffer": [
+  {
+   "stof": "Skunk/Pot (Cannabis)",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 77.5,
+     "n": 10
+    },
+    {
+     "maaned": "2026-10",
+     "median": 78.46,
+     "n": 20
+    },
+    {
+     "maaned": "2026-11",
+     "median": 125.0,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "stof": "Klumb (Cannabis)",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 60.0,
+     "n": 11
+    },
+    {
+     "maaned": "2026-10",
+     "median": 50.0,
+     "n": 22
+    },
+    {
+     "maaned": "2026-12",
+     "median": 100.0,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "stof": "Kokain",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 600.0,
+     "n": 34
+    },
+    {
+     "maaned": "2026-10",
+     "median": 600.0,
+     "n": 43
+    },
+    {
+     "maaned": "2026-11",
+     "median": 500.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "stof": "MDMA",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 210.0,
+     "n": 4
+    },
+    {
+     "maaned": "2026-10",
+     "median": 230.0,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "stof": "Metamfetamin",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 500.0,
+     "n": 1
+    },
+    {
+     "maaned": "2026-10",
+     "median": 750.0,
+     "n": 3
+    }
+   ]
+  },
+  {
+   "stof": "LSD",
+   "enhed": "stk.",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 110.0,
+     "n": 4
+    },
+    {
+     "maaned": "2026-10",
+     "median": 116.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "stof": "Ecstasy",
+   "enhed": "piller",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 66.67,
+     "n": 3
+    },
+    {
+     "maaned": "2026-10",
+     "median": 56.0,
+     "n": 3
+    }
+   ]
+  },
+  {
+   "stof": "Ketamin",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 295.0,
+     "n": 4
+    },
+    {
+     "maaned": "2026-10",
+     "median": 300.0,
+     "n": 7
+    }
+   ]
+  },
+  {
+   "stof": "Syntetiske katinoner",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 220.0,
+     "n": 3
+    },
+    {
+     "maaned": "2026-10",
+     "median": 340.0,
+     "n": 3
+    }
+   ]
+  },
+  {
+   "stof": "Amfetamin",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 100.0,
+     "n": 4
+    },
+    {
+     "maaned": "2026-10",
+     "median": 105.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "stof": "Lyrika",
+   "enhed": "ark",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 200.0,
+     "n": 3
+    },
+    {
+     "maaned": "2026-10",
+     "median": 200.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "stof": "Hallucinogene svampe",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 160.0,
+     "n": 3
+    },
+    {
+     "maaned": "2026-10",
+     "median": 145.83,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "stof": "Benzodiazepiner",
+   "enhed": "ark",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 200.0,
+     "n": 9
+    },
+    {
+     "maaned": "2026-10",
+     "median": 200.0,
+     "n": 6
+    }
+   ]
+  },
+  {
+   "stof": "Heroin",
+   "enhed": "gram",
+   "punkter": [
+    {
+     "maaned": "2026-09",
+     "median": 700.0,
+     "n": 1
+    },
+    {
+     "maaned": "2026-10",
+     "median": 700.0,
+     "n": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(../vendor/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;font-display:swap;src:url(../vendor/fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}
+/* Samme farver og typografi som kortet */
+:root{--rod:#901A1E;--graa:#666;--sort:#1D1D1D;--r100:#F4E9EA;--r200:#EDCFD4;--r400:#A5000C;--linje:#E3E3E3;--flade:#FAFAFA}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.45 Inter,system-ui,Arial,sans-serif;color:var(--sort);background:#fff}
+h1,h2,h3{font-family:'EB Garamond',Georgia,serif;font-weight:400;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--r400);outline-offset:2px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--linje);flex-wrap:wrap;position:sticky;top:0;background:#fff;z-index:10}
+.tilbage{display:inline-block;font-size:12px;color:var(--rod);text-decoration:none;margin-bottom:2px}
+.tilbage:hover{text-decoration:underline;text-underline-offset:3px}
+.titel h1{font-size:22px;line-height:1.15}
+.logoer{display:flex;align-items:center;gap:18px;margin-top:6px}
+.logoer img{display:block;height:34px;width:auto}
+.logoer .logo-obel{height:30px}
+.faner{display:flex;gap:4px;align-items:center}
+.faner button{border:1px solid var(--linje);background:#fff;padding:5px 12px;border-radius:999px;cursor:pointer;font-size:13px}
+.faner button[aria-selected=true]{background:var(--rod);border-color:var(--rod);color:#fff}
+.faner .ikon{margin-left:6px;color:var(--rod);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+
+.krop{padding:16px}
+.intro{margin:0 0 14px;color:var(--graa);max-width:760px}
+.gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.kort-stof{border:1px solid var(--linje);border-radius:10px;padding:12px 12px 6px;background:#fff}
+.kort-stof h3{font-size:20px;line-height:1.15}
+.kort-stof .enhed{font-size:12px;color:var(--graa);margin:1px 0 4px}
+.kort-stof svg{display:block;width:100%;overflow:visible}
+
+/* Grafens anatomi: tilbagetrukne akser og gitter, tynde mærker */
+.gl{stroke:#EEE;stroke-width:1}
+.base{stroke:#CFCFCF;stroke-width:1}
+.ylbl,.xlbl{font-size:11px;fill:var(--graa)}
+.nlbl{font-size:10px;fill:#8A8A8A}
+.xlbl.aktiv,.nlbl.aktiv{fill:var(--sort)}
+.linje{fill:none;stroke:var(--rod);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pkt{fill:var(--rod);stroke:#fff;stroke-width:2}
+.pkt.aktiv{r:6}
+.vlbl{font-size:11px;font-weight:600;fill:var(--sort)}
+.hit{fill:transparent;cursor:default}
+.hit:focus-visible{outline:none;fill:rgba(144,26,30,.06)}
+.kolonne{fill:rgba(0,0,0,.035)}
+
+.tip{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid var(--linje);border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:7px 10px;font-size:12px;line-height:1.35;max-width:240px}
+.tip b{display:block;font-size:13px}
+.tip small{color:var(--graa)}
+
+#tabel-vis{overflow:auto}
+#tabel-vis table{border-collapse:collapse;min-width:min(100%,560px)}
+#tabel-vis caption{text-align:left;font-family:'EB Garamond',Georgia,serif;font-size:18px;padding-bottom:6px}
+#tabel-vis th,#tabel-vis td{text-align:left;padding:6px 10px;border-bottom:1px solid #EEE;white-space:nowrap}
+#tabel-vis th{font-size:12px;color:var(--graa);font-weight:600}
+#tabel-vis td.n{text-align:right;font-variant-numeric:tabular-nums}
+#tabel-vis td.n small{color:var(--graa);font-weight:400;margin-left:4px}
+#tabel-vis .fod{font-size:12px;color:var(--graa);margin-top:10px}
+
+dialog{max-width:560px;width:calc(100% - 32px);max-height:85vh;overflow:auto;border:0;border-radius:10px;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.3)}
+dialog h2{font-size:24px;margin-bottom:8px}
+dialog p{margin:0 0 10px}
+.luk{float:right;border:0;background:none;font-size:22px;cursor:pointer;line-height:1;color:var(--graa)}
+
+@media(max-width:760px){
+ .titel h1{font-size:18px}
+ .logoer{gap:12px;margin-top:4px}
+ .logoer img{height:24px}
+ .logoer .logo-obel{height:21px}
+ .bar{position:static}
+ .krop{padding:12px}
+}
